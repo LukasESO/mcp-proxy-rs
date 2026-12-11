@@ -1,7 +1,6 @@
 # mcp-proxy-rs
 
 [![CI](https://github.com/LukasESO/mcp-proxy-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/LukasESO/mcp-proxy-rs/actions/workflows/ci.yml)
-[![Crates.io](https://img.shields.io/crates/v/mcp-proxy-rs.svg)](https://crates.io/crates/mcp-proxy-rs)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A low-overhead, transparent `stdio` proxy for Model Context Protocol (MCP)
@@ -32,10 +31,17 @@ go to stderr.
 ## Install
 
 ```sh
-cargo install mcp-proxy-rs
+cargo install --git https://github.com/LukasESO/mcp-proxy-rs --branch main
 ```
 
-Or build from source:
+To use the Rust library in another project, add this to its `Cargo.toml`:
+
+```toml
+[dependencies]
+mcp-proxy-rs = { git = "https://github.com/LukasESO/mcp-proxy-rs", branch = "main" }
+```
+
+Or clone and build from source:
 
 ```sh
 git clone https://github.com/LukasESO/mcp-proxy-rs.git
