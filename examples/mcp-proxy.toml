@@ -1,0 +1,12 @@
+# Child MCP server process. The CLI command after `--` can override these.
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/allowed/files"]
+
+# Empty allowlist means all tools are eligible unless denied below.
+allowed_tools = []
+denied_tools = ["delete_*", "admin_*"]
+
+# Zero disables the global tool-call rate limit.
+rate_limit_rpm = 120
+timeout_ms = 30000
+audit_log = "mcp-proxy-audit.jsonl"

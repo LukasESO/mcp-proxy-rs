@@ -1,0 +1,31 @@
+[package]
+name = "mcp-proxy-rs"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "A transparent stdio proxy for Model Context Protocol servers"
+license = "MIT"
+repository = "https://github.com/LukasESO/mcp-proxy-rs"
+homepage = "https://github.com/LukasESO/mcp-proxy-rs"
+readme = "README.md"
+keywords = ["mcp", "json-rpc", "proxy", "tokio", "stdio"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+tokio = { version = "1.0", features = ["fs", "io-std", "io-util", "macros", "process", "rt-multi-thread", "sync", "time"] }
+toml = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+[[bin]]
+name = "mcp-proxy-rs"
+path = "src/main.rs"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
